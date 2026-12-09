@@ -271,6 +271,10 @@
         <div style="font-size:1.4rem; font-weight:800;">45</div>
         <div style="font-size:0.85rem; font-weight:500;">câu · đầy đủ</div>
       </button>
+      <button class="btn-outline" onclick="startQuiz(ALL_QUESTIONS.length)" style="min-width:110px; padding:14px 18px;">
+        <div style="font-size:1.4rem; font-weight:800;" id="all-count">591</div>
+        <div style="font-size:0.85rem; font-weight:500;">câu · toàn bộ</div>
+      </button>
     </div>
   </div>
 
@@ -5801,6 +5805,14 @@ function reviewQuiz() {
   document.getElementById('quiz-area').classList.remove('hidden');
   window.scrollTo({ top: 0, behavior: 'smooth' });
 }
+</script>
+<script>
+  document.addEventListener('DOMContentLoaded', function () {
+    var el = document.getElementById('all-count');
+    if (el && typeof ALL_QUESTIONS !== 'undefined') {
+      el.textContent = ALL_QUESTIONS.length;
+    }
+  });
 </script>
 </body>
 </html>
