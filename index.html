@@ -256,7 +256,7 @@
 
   <div id="start-screen" class="start-screen">
     <h2>Sẵn sàng ôn tập?</h2>
-    <p>Chọn số câu muốn ôn mỗi lần. Hệ thống sẽ lấy ngẫu nhiên từ ngân hàng <strong>591 câu hỏi</strong>. Chọn đáp án xong sẽ hiện ngay kết quả đúng/sai. Nộp bài để xem điểm tổng và các câu sai.</p>
+    <p>Chọn số câu muốn ôn mỗi lần. Hệ thống sẽ lấy ngẫu nhiên từ ngân hàng <strong><span id="bank-count">547</span> câu hỏi</strong>. Chọn đáp án xong sẽ hiện ngay kết quả đúng/sai. Nộp bài để xem điểm tổng và các câu sai.</p>
     
     <div style="display:flex; gap:12px; justify-content:center; flex-wrap:wrap; margin: 24px 0 28px;">
       <button class="btn-outline" onclick="startQuiz(15)" style="min-width:110px; padding:14px 18px;">
@@ -276,7 +276,7 @@
         <div style="font-size:0.85rem; font-weight:500;">câu · chuyên sâu</div>
       </button>
       <button class="btn-outline" onclick="startQuiz(ALL_QUESTIONS.length)" style="min-width:110px; padding:14px 18px;">
-        <div style="font-size:1.4rem; font-weight:800;" id="all-count">591</div>
+        <div style="font-size:1.4rem; font-weight:800;" id="all-count">547</div>
         <div style="font-size:0.85rem; font-weight:500;">câu · toàn bộ</div>
       </button>
     </div>
@@ -370,15 +370,6 @@ const ALL_QUESTIONS = [
     "C": "Giúp mỗi cá nhân đặt ra mục tiêu cuộc sống khả thi",
     "D": "Giúp mỗi cá nhân hiểu rõ bản thân",
     "ans": "C",
-    "expl": ""
-  },
-  {
-    "q": "Câu “Người không ý thức được mình có đang làm gì sai không sẽ không muốn được sửa sai. Bạn phải tự thấy mình sai thì mới có thể cải thiện” là của tác giả nào?",
-    "A": "Brouwer",
-    "B": "Seneca",
-    "C": "Messinger",
-    "D": "Freud",
-    "ans": "B",
     "expl": ""
   },
   {
@@ -589,15 +580,6 @@ const ALL_QUESTIONS = [
     "expl": ""
   },
   {
-    "q": "Theo mô hình cửa sổ Johari, hai cách giúp chúng ta tương tác với người khác để hiểu về bản thân mình là gì?",
-    "A": "Do sự phê bình hằng ngày và do thói quen suy ngẫm buổi tối",
-    "B": "Do sự góp ý của người quản lý và do đánh giá của đồng nghiệp",
-    "C": "Do sự phản hồi của người khác và do tự bộc lộ",
-    "D": "Do sự quan sát của bản thân và do kết quả các bài kiểm tra tính cách",
-    "ans": "C",
-    "expl": ""
-  },
-  {
     "q": "Việc tham khảo ý kiến của người khác có thể thực hiện bằng hai cách nào?",
     "A": "Chủ động chia sẻ quan điểm của mình; đề nghị họ nhận xét lại về quan điểm đó",
     "B": "Tham gia các bài kiểm tra tính cách; đối chiếu kết quả với nhận xét của người thân",
@@ -685,15 +667,6 @@ const ALL_QUESTIONS = [
     "C": "4 gợi ý",
     "D": "6 gợi ý",
     "ans": "B",
-    "expl": ""
-  },
-  {
-    "q": "Nhận định “Việc tự xem xét lại chính mình là một bước chuẩn bị cơ bản cho cái bên trong, một điều kiện để có thể gieo hạt giống của việc tự hiểu biết chính mình” là của ai?",
-    "A": "Brouwer (1964)",
-    "B": "Messinger",
-    "C": "Montaigne",
-    "D": "Paul Jun (2014)",
-    "ans": "A",
     "expl": ""
   },
   {
@@ -3343,15 +3316,6 @@ const ALL_QUESTIONS = [
     "expl": ""
   },
   {
-    "q": "Kỹ thuật phân tích trường lực được dùng để làm gì?",
-    "A": "Phân tích chi phí và lợi ích của một đề án thay đổi tổ chức",
-    "B": "Phân tích điểm mạnh, điểm yếu, cơ hội và thách thức của tổ chức",
-    "C": "Phân tích mức độ sẵn sàng của các bên liên quan đối với sự thay đổi",
-    "D": "Phân tích những lực ủng hộ và lực chống đối sự thay đổi tổ chức",
-    "ans": "D",
-    "expl": ""
-  },
-  {
     "q": "Giáo trình khái quát bao nhiêu bước quản trị sự thay đổi?",
     "A": "5 bước",
     "B": "6 bước",
@@ -4450,15 +4414,6 @@ const ALL_QUESTIONS = [
     "expl": ""
   },
   {
-    "q": "Học thuyết bánh xe cảm xúc của Robert Plutchik được xây dựng vào năm nào?",
-    "A": "1980",
-    "B": "1999",
-    "C": "1972",
-    "D": "1985",
-    "ans": "A",
-    "expl": ""
-  },
-  {
     "q": "Một doanh nghiệp muốn xây dựng chương trình phát triển năng lực quản trị cảm xúc dài hạn nhằm giảm xung đột và nâng cao hiệu quả hợp tác giữa nhân viên. Phương án nào dưới đây có khả năng tạo ra hiệu quả bền vững nhất?",
     "A": "Tăng cường các hoạt động giải trí tập thể để nhân viên thư giãn sau những giai đoạn làm việc căng thẳng trong môi trường làm việc",
     "B": "Đào tạo trí tuệ cảm xúc, kết hợp rèn luyện tư duy tích cực và sử dụng ngôn từ phù hợp trong giao tiếp hằng ngày",
@@ -4483,15 +4438,6 @@ const ALL_QUESTIONS = [
     "C": "Các thành viên đã bắt đầu nhận thức được lợi ích từ việc hợp tác cùng nhau trong công việc để giải quyết các vấn đề",
     "D": "Các thành viên có thể trao đổi, chia sẻ và hỗ trợ nhau một cách dễ dàng",
     "ans": "A",
-    "expl": ""
-  },
-  {
-    "q": "Anh An là trưởng nhóm, luôn có những ý tưởng mới mẻ và định hướng cả nhóm để đạt được mục tiêu. Anh An đã làm tốt vai trò nào của người lãnh đạo?",
-    "A": "Người điều hành",
-    "B": "Người khởi xướng",
-    "C": "Người hỗ trợ và phối hợp",
-    "D": "Người cung cấp thông tin và nguồn lực",
-    "ans": "B",
     "expl": ""
   },
   {
@@ -4631,12 +4577,12 @@ const ALL_QUESTIONS = [
   },
   {
     "q": "Tìm phương án sai. Những nguyên nhân xung đột có liên quan đến tâm lý cá nhân là:",
-    "A": "Sự khác biệt về cách nhìn nhận, tính cách, nguồn gốc, văn hóa",
+    "A": "Sự không tương thích giữa trách nhiệm được giao và thẩm quyền",
     "B": "Sự khác biệt về năng lực làm việc và cách thức hành động",
     "C": "Sự thiếu hiểu biết về trách nhiệm và chuyên môn của các cá nhân",
-    "D": "Sự không tương thích giữa trách nhiệm được giao và thẩm quyền",
-    "ans": "D",
-    "expl": ""
+    "D": "Sự khác biệt về cách nhìn nhận, tính cách, nguồn gốc, văn hóa",
+    "ans": "A",
+    "expl": "A thuộc nguyên nhân tổ chức, không phải tâm lý cá nhân."
   },
   {
     "q": "Tìm phương án sai. Nguyên nhân xung đột có liên quan đến tổ chức là:",
@@ -4783,13 +4729,13 @@ const ALL_QUESTIONS = [
     "expl": ""
   },
   {
-    "q": "Bạn đang tham gia 1 cuộc phỏng vấn học bổng. Khi bước vào phòng, bạn nhận thấy ban giám khảo nhìn bạn với vẻ mặt nghiêm nghị, không biểu lộ cảm xúc. Bạn cảm thấy \"lo lắng, nhịp tim tăng, bàn tay đổ mồ hôi\". Đây là phản ứng thuộc loại cảm xúc nào, và có ảnh hưởng như thế nào đến hành vi nếu không được kiểm soát tốt? ​",
-    "A": "Cảm xúc tiêu cực – gây ức chế hành vi và giảm hiệu suất",
-    "B": "Cảm xúc trung tính – không ảnh hưởng nhiều",
-    "C": "Cảm xúc tích cực – giúp phản xạ nhanh hơn",
-    "D": "Cảm xúc hỗn hợp – vừa có lợi vừa có hại",
+    "q": "Bạn đang tham gia một cuộc phỏng vấn học bổng. Khi bước vào phòng, bạn nhận thấy ban giám khảo nhìn bạn với vẻ mặt nghiêm nghị, không biểu lộ cảm xúc. Bạn cảm thấy “lo lắng, nhịp tim tăng, bàn tay đổ mồ hôi”. Đây là phản ứng thuộc loại cảm xúc nào, và có ảnh hưởng như thế nào đến hành vi nếu không được kiểm soát tốt?",
+    "A": "Phản ứng sinh lý tự nhiên của cảm xúc tiêu cực, có thể làm giảm khả năng tập trung và cản trở việc thể hiện năng lực bản thân",
+    "B": "Phản ứng tâm lý bình thường không làm ảnh hưởng tới kết quả phỏng vấn",
+    "C": "Biểu hiện của trí tuệ cảm xúc cao giúp ứng viên quyết đoán hơn",
+    "D": "Phản ứng cho thấy ứng viên đã sẵn sàng trả lời tốt mọi câu hỏi",
     "ans": "A",
-    "expl": ""
+    "expl": "Căn cứ Giáo trình Chương 2: Khi bộ nhận thức ghi nhận áp lực, cơ thể kích hoạt phản ứng sinh lý (tim đập nhanh, đổ mồ hôi). Nếu không hạ nhiệt kịp thời sẽ ảnh hưởng tới tư duy và giao tiếp."
   },
   {
     "q": "Tự nhận thức còn có các khía cạnh khác như: “Niềm tin, ước mơ , cảm xúc, động cơ, nhu cầu, sở thích, lý tưởng,….” Là nói đến đặc điểm nào của tự nhận thức ?",
@@ -4918,15 +4864,6 @@ const ALL_QUESTIONS = [
     "expl": ""
   },
   {
-    "q": "Để vận dụng học thuyết Kì vọng một cách hiệu quả, doanh nghiệp cần:",
-    "A": "Cho người lao động thấy rằng nỗ lực của họ sẽ mang lại những phần thưởng tương ứng với mong muốn của doanh nghiệp",
-    "B": "Đặt kì vọng của doanh nghiệp vào kết quả thực hiện công việc của người lao động",
-    "C": "Đáp ứng mọi kì vọng của người lao động",
-    "D": "Cho người lao động thấy rằng nỗ lực của họ sẽ mang lại những phần thưởng tương ứng với mong muốn",
-    "ans": "D",
-    "expl": ""
-  },
-  {
     "q": "“Lãnh đạo là mối liên hệ giữa hai người trở lên trong đó một người cố gắng ảnh hưởng đến người kia để đạt được một hay một số mục đích nào đó” là quan điểm của tác giả nào?",
     "A": "Szilagyi và Wallace",
     "B": "Ken Blanchard",
@@ -5021,9 +4958,9 @@ const ALL_QUESTIONS = [
     "A": "Bình đẳng giữa các thành viên",
     "B": "Tạo dựng mối quan hệ và phát triển các kỹ năng",
     "C": "Hướng tới mục tiêu chung",
-    "D": "Tôn trọng sự khác biệt giữ các cá nhân",
+    "D": "Tôn trọng sự khác biệt giữa các cá nhân",
     "ans": "B",
-    "expl": ""
+    "expl": "Các nguyên tắc chính là hướng tới mục tiêu chung, bình đẳng, tôn trọng sự khác biệt."
   },
   {
     "q": "Khi thiết lập mục tiêu, anh Hùng luôn chú ý thiết lập mục tiêu vừa có tính khả thi vừa có tính thách thức để nỗ lực thực hiện và hài lòng với kết quả khi thực hiện được. Việc xây dựng mục tiêu của anh Hùng đã đáp ứng tiêu chí nào của nguyên tắc SMART?",
@@ -5059,7 +4996,7 @@ const ALL_QUESTIONS = [
     "C": "Môi trường làm việc thách thức",
     "D": "Vị trí làm việc",
     "ans": "D",
-    "expl": ""
+    "expl": "Vị trí làm việc thuộc yếu tố duy trì."
   },
   {
     "q": "Nội dung nào sau đây thể hiện tiêu chí “Trách nhiệm” của người lãnh đạo mới hiện đại?",
@@ -5143,246 +5080,12 @@ const ALL_QUESTIONS = [
     "expl": ""
   },
   {
-    "q": "Học thuyết nhu cầu của A. Maslow chỉ ra tầm quan trọng của việc:",
-    "A": "Phát hiện ra nhu cầu của nhân viên",
-    "B": "Thoả mãn nhu cầu để động viên nhân viên",
-    "C": "Tạo cơ hội giao tiếp cho nhân viên",
-    "D": "Thoả mãn tất cả các nhu cầu của nhân viên",
-    "ans": "A",
-    "expl": ""
-  },
-  {
-    "q": "Theo nghiên cứu của B. Tuckman, nội dung nào sau đây là đặc điểm của giai đoạn xung đột trong các giai đoạn phát triển nhóm?",
-    "A": "Các thành viên bắt đầu bộc lộ mình và có thể phá vỡ những quy tắc của nhóm đã được thiết lập từ ban đầu",
-    "B": "Các thành viên tìm hiểu về mối quan hệ giữa mục tiêu của mình và mục tiêu của nhóm",
-    "C": "Các thành viên đã bắt đầu nhận thức được lợi ích từ việc hợp tác cùng nhau trong công việc để giải quyết các vấn đề",
-    "D": "Các thành viên có thể trao đổi, chia sẻ và hỗ trợ nhau một cách dễ dàng",
-    "ans": "A",
-    "expl": ""
-  },
-  {
     "q": "Câu nói nào sau đây là dấu hiệu chứng tỏ một người biết quản trị cảm xúc?",
     "A": "“Cảm ơn bạn đã có những góp ý xây dựng cho tập thể”",
     "B": "“Phát biểu của bạn chẳng liên quan với chủ đề mà chúng ta đang thảo luận?”",
     "C": "“Bạn không có trách nhiệm như những thành viên khác của nhóm”",
     "D": "“Bạn nói thế thật tệ, không ai có thể nghe được”",
     "ans": "A",
-    "expl": ""
-  },
-  {
-    "q": "Năm 1972, Paul Eckman cho rằng có bao nhiêu cảm xúc cơ bản?",
-    "A": "6 cảm xúc",
-    "B": "10 cảm xúc",
-    "C": "4 cảm xúc",
-    "D": "8 cảm xúc",
-    "ans": "A",
-    "expl": ""
-  },
-  {
-    "q": "Sáu cảm xúc cơ bản mà Paul Eckman nêu ra năm 1972 gồm những cảm xúc nào?",
-    "A": "Sợ hãi, ghê tởm, phấn khích, bối rối, hạnh phúc, hài lòng",
-    "B": "Sợ hãi, chán ghét, tức giận, tin tưởng, hân hoan, buồn bã",
-    "C": "Sợ hãi, ghê tởm, giận dữ, bất ngờ, hạnh phúc, buồn bã",
-    "D": "Sợ hãi, xấu hổ, giận dữ, bất ngờ, hạnh phúc, tự hào",
-    "ans": "C",
-    "expl": ""
-  },
-  {
-    "q": "Năm 1999, Paul Eckman đã mở rộng danh sách cảm xúc cơ bản bằng những cảm xúc nào?",
-    "A": "Tin tưởng, mong đợi, lạc quan, hân hoan, trân trọng, vinh dự",
-    "B": "Thất vọng, lo lắng, chán nản, hoài nghi, tội lỗi, mất niềm tin",
-    "C": "Thích thú, đam mê, hãnh diện, êm ấm, yêu thương, bình an",
-    "D": "Bối rối, phấn khích, khinh miệt, xấu hổ, tự hào, hài lòng",
-    "ans": "D",
-    "expl": ""
-  },
-  {
-    "q": "Học thuyết Bánh xe cảm xúc do ai xây dựng và vào năm nào?",
-    "A": "Paul Eckman, năm 1972",
-    "B": "Robert Plutchik, năm 1980",
-    "C": "Barbara Fredrickson, năm 1980",
-    "D": "Robert Plutchik, năm 1990",
-    "ans": "B",
-    "expl": ""
-  },
-  {
-    "q": "Theo Robert Plutchik, con người có bao nhiêu cảm xúc cơ bản và được chia thành mấy cấp độ?",
-    "A": "6 cảm xúc cơ bản, chia thành 3 cấp độ",
-    "B": "10 cảm xúc cơ bản, chia thành 2 cấp độ",
-    "C": "8 cảm xúc cơ bản, chia thành 3 cấp độ",
-    "D": "8 cảm xúc cơ bản, chia thành 4 cấp độ",
-    "ans": "C",
-    "expl": ""
-  },
-  {
-    "q": "Trong bánh xe cảm xúc của Robert Plutchik, màu sắc đậm hơn khi tiến vào gần tâm thể hiện điều gì?",
-    "A": "Mức độ cảm xúc càng mạnh hơn",
-    "B": "Cảm xúc càng kéo dài lâu hơn",
-    "C": "Cảm xúc càng mang tính tiêu cực hơn",
-    "D": "Cảm xúc càng khó kiểm soát hơn",
-    "ans": "A",
-    "expl": ""
-  },
-  {
-    "q": "Theo bánh xe cảm xúc của Robert Plutchik, cảm xúc “tình yêu” được tạo nên từ sự kết hợp của hai cảm xúc nào?",
-    "A": "Hân hoan và mong đợi",
-    "B": "Hân hoan và tin tưởng",
-    "C": "Tin tưởng và mong đợi",
-    "D": "Hân hoan và trân trọng",
-    "ans": "B",
-    "expl": ""
-  },
-  {
-    "q": "Theo bánh xe cảm xúc, sự kết hợp giữa cảm xúc “mong đợi” và “hân hoan” tạo ra cảm xúc nào?",
-    "A": "Lạc quan",
-    "B": "Hài lòng",
-    "C": "Tình yêu",
-    "D": "Xem thường",
-    "ans": "A",
-    "expl": ""
-  },
-  {
-    "q": "Theo bánh xe cảm xúc, sự “xem thường” (khinh rẻ) là kết hợp giữa hai cảm xúc nào?",
-    "A": "Chán ghét và buồn bã",
-    "B": "Tức giận và sợ hãi",
-    "C": "Sợ hãi và chán ghét",
-    "D": "Tức giận và chán ghét",
-    "ans": "D",
-    "expl": ""
-  },
-  {
-    "q": "Daniel Goleman (2007) cho rằng quản lý cảm xúc thể hiện điều gì?",
-    "A": "Năng lực chuyển hóa cảm xúc tiêu cực thành cảm xúc tích cực",
-    "B": "Năng lực làm cho những tình cảm của mình thích nghi với hoàn cảnh",
-    "C": "Năng lực nhận ra và gọi tên chính xác các cảm xúc đang diễn ra",
-    "D": "Năng lực sử dụng lý trí để điều khiển một phần cảm xúc của bản thân",
-    "ans": "B",
-    "expl": ""
-  },
-  {
-    "q": "Theo Daniel Goleman, quản lý cảm xúc không chỉ dừng lại ở kiểm soát hành vi, biểu hiện sinh học hay thái độ bên ngoài mà còn phải làm gì?",
-    "A": "Có giải pháp điều khiển cảm xúc, giải tỏa dồn nén cảm xúc kịp thời",
-    "B": "Có khả năng nhận diện và gọi tên chính xác từng loại cảm xúc",
-    "C": "Có kế hoạch rèn luyện cảm xúc tích cực trong thời gian dài",
-    "D": "Có khả năng dự đoán và kiểm soát cảm xúc của người đối diện",
-    "ans": "A",
-    "expl": ""
-  },
-  {
-    "q": "Tác giả Trịnh Đức Dương định nghĩa quản trị cảm xúc như thế nào?",
-    "A": "Là năng lực làm cho những tình cảm của mình thích nghi với hoàn cảnh và tự trấn an tinh thần",
-    "B": "Là khả năng kiên định trong nhiều tình huống khó khăn và giữ được hành vi ứng xử phù hợp",
-    "C": "Là cách đưa cảm xúc trở về trạng thái cân bằng thông qua ngôn ngữ, hình thể, khuôn mặt, ánh mắt, giọng nói",
-    "D": "Là cách sử dụng lý trí để điều khiển một phần cảm xúc, từ đó làm thay đổi phản ứng, hành động của mình theo hướng tích cực",
-    "ans": "D",
-    "expl": ""
-  },
-  {
-    "q": "Giáo trình đi đến định nghĩa quản trị cảm xúc là gì?",
-    "A": "Khả năng nhận ra, suy nghĩ thông suốt, sẵn sàng chấp nhận và kiểm soát được những cảm xúc của bản thân trước khi chúng biểu hiện thành hành vi",
-    "B": "Khả năng dồn nén cảm xúc đúng lúc và giải tỏa chúng vào thời điểm thích hợp hơn",
-    "C": "Khả năng kiềm chế hoàn toàn mọi cảm xúc tiêu cực để duy trì thái độ hòa nhã trong mọi tình huống giao tiếp",
-    "D": "Khả năng né tránh mọi xung đột, tranh luận gay gắt để giữ gìn các mối quan hệ trong công việc và cuộc sống",
-    "ans": "A",
-    "expl": ""
-  },
-  {
-    "q": "Theo giáo trình, quản trị cảm xúc KHÔNG phải là việc nào sau đây?",
-    "A": "Cho phép cảm xúc thể hiện nhưng ở một mức độ và chừng mực nhất định",
-    "B": "Học cách xác định khi nào xung đột xảy ra để không giải quyết theo hướng tiêu cực",
-    "C": "Né tránh mọi xung đột hay tranh luận gay gắt",
-    "D": "Thấu hiểu suy nghĩ, cảm xúc từ góc nhìn của người khác trước khi nêu quan điểm của mình",
-    "ans": "C",
-    "expl": ""
-  },
-  {
-    "q": "Hình ảnh so sánh nào được giáo trình dùng để nhấn mạnh vai trò của cảm xúc đối với hành vi?",
-    "A": "Nếu con thuyền là do bánh lái điều khiển thì hành vi của con người là do nhận thức điều khiển",
-    "B": "Nếu cơ thể là do bộ não điều khiển thì hành vi của con người là do lý trí điều khiển",
-    "C": "Nếu dòng sông là do dòng chảy quyết định thì hành vi của con người là do thói quen quyết định",
-    "D": "Nếu xe hơi là do động cơ điều khiển thì hành vi của con người là do cảm xúc điều khiển",
-    "ans": "D",
-    "expl": ""
-  },
-  {
-    "q": "Giáo trình nêu bao nhiêu vai trò của quản trị cảm xúc?",
-    "A": "5 vai trò",
-    "B": "3 vai trò",
-    "C": "6 vai trò",
-    "D": "4 vai trò",
-    "ans": "D",
-    "expl": ""
-  },
-  {
-    "q": "Theo Charles R. Swindoll, cuộc sống được định nghĩa theo tỷ lệ nào?",
-    "A": "20% những gì xảy ra với chúng ta và 80% cách chúng ta phản ứng với nó",
-    "B": "25% những gì xảy ra với chúng ta và 75% cách chúng ta phản ứng với nó",
-    "C": "30% những gì xảy ra với chúng ta và 70% cách chúng ta phản ứng với nó",
-    "D": "10% những gì xảy ra với chúng ta và 90% cách chúng ta phản ứng với nó",
-    "ans": "D",
-    "expl": ""
-  },
-  {
-    "q": "Giáo trình đưa ra bao nhiêu bước quản trị cảm xúc?",
-    "A": "6 bước",
-    "B": "4 bước",
-    "C": "5 bước",
-    "D": "3 bước",
-    "ans": "C",
-    "expl": ""
-  },
-  {
-    "q": "Bước đầu tiên trong quy trình quản trị cảm xúc là gì?",
-    "A": "Tìm hiểu nguyên nhân cảm xúc và hợp thức hóa nguyên nhân đó",
-    "B": "Nhận diện cảm xúc",
-    "C": "Hạ nhiệt cảm xúc",
-    "D": "Chia sẻ và giải tỏa cảm xúc",
-    "ans": "B",
-    "expl": ""
-  },
-  {
-    "q": "Thứ tự đúng của năm bước quản trị cảm xúc là gì?",
-    "A": "Nhận diện cảm xúc – Hạ nhiệt cảm xúc – Tìm hiểu nguyên nhân và hợp thức hóa – Chia sẻ và giải tỏa – Luyện tập cảm xúc tích cực",
-    "B": "Nhận diện cảm xúc – Tìm hiểu nguyên nhân và hợp thức hóa – Hạ nhiệt cảm xúc – Luyện tập cảm xúc tích cực – Chia sẻ và giải tỏa",
-    "C": "Nhận diện cảm xúc – Chia sẻ và giải tỏa – Hạ nhiệt cảm xúc – Tìm hiểu nguyên nhân và hợp thức hóa – Luyện tập cảm xúc tích cực",
-    "D": "Hạ nhiệt cảm xúc – Nhận diện cảm xúc – Tìm hiểu nguyên nhân và hợp thức hóa – Chia sẻ và giải tỏa – Luyện tập cảm xúc tích cực",
-    "ans": "A",
-    "expl": ""
-  },
-  {
-    "q": "Tìm phương án sai. Những nguyên nhân xung đột có liên quan đến tâm lý cá nhân là:",
-    "A": "Sự không tương thích giữa trách nhiệm được giao và thẩm quyền",
-    "B": "Sự khác biệt về năng lực làm việc và cách thức hành động",
-    "C": "Sự thiếu hiểu biết về trách nhiệm và chuyên môn của các cá nhân",
-    "D": "Sự khác biệt về cách nhìn nhận, tính cách, nguồn gốc, văn hóa",
-    "ans": "A",
-    "expl": "A thuộc nguyên nhân tổ chức, không phải tâm lý cá nhân."
-  },
-  {
-    "q": "Phát biểu nào dưới đây đúng khi so sánh sự khác nhau giữa phương pháp quản lý thời gian 5 chữ A và phương pháp Pomodoro?",
-    "A": "Phương pháp Pomodoro dùng ma trận để phân loại công việc; Phương pháp 5 chữ A thì không",
-    "B": "Phương pháp 5 chữ A không quan tâm đến kẻ cắp thời gian; Phương pháp Pomodoro thì có",
-    "C": "Phương pháp 5 chữ A tập trung vào lịch chia theo giờ; Phương pháp Pomodoro thì không",
-    "D": "Phương pháp Pomodoro có tính định lượng rõ ràng về thời gian từng phiên làm việc; Phương pháp 5 chữ A thì không",
-    "ans": "D",
-    "expl": ""
-  },
-  {
-    "q": "“Nhận thức về bản thân của một người là cơ sở nhân cách của người đó. Nó ảnh hưởng đến mọi phương diện đời sống của con người...” là quan điểm của tác giả nào?",
-    "A": "Seneca – nhà triết học La Mã",
-    "B": "S.Joyce Brothers – nhà tâm lý học Mĩ",
-    "C": "Steven Pressfield – nhà văn Mĩ",
-    "D": "Sigmund Freud - nhà tâm lý học Áo",
-    "ans": "B",
-    "expl": ""
-  },
-  {
-    "q": "Tác động tích cực của xung đột với tổ chức được thể hiện rõ nhất qua việc:",
-    "A": "Xung đột tạo bầu không khí tích cực rõ nét nhất cho tổ chức",
-    "B": "Xung đột xây dựng các mối quan hệ tốt đẹp trong tổ chức",
-    "C": "Cải thiện ngay lập tức chất lượng và hiệu quả công việc",
-    "D": "Khám phá xây dựng cơ cấu tổ chức một cách hiệu quả hơn",
-    "ans": "D",
     "expl": ""
   },
   {
@@ -5395,42 +5098,6 @@ const ALL_QUESTIONS = [
     "expl": ""
   },
   {
-    "q": "Phương án nào dưới đây giải thích đúng nhất về khái niệm quản lý thời gian?",
-    "A": "Quản lý thời gian là kiểm soát được thời gian của bản thân",
-    "B": "Quản lý thời gian là biết cách xác định mục tiêu và tập trung vào tất cả các công việc",
-    "C": "Quản lý thời gian là biết cách sử dụng thời gian một cách hợp lý và hiệu quả để đạt được mục tiêu xác định",
-    "D": "Quản lý thời gian là sử dụng thời gian một cách tốt nhất, không lãng phí thời gian vào những việc không liên quan",
-    "ans": "C",
-    "expl": ""
-  },
-  {
-    "q": "“Lãnh đạo là mối liên hệ giữa hai người trở lên trong đó một người cố gắng ảnh hưởng đến người kia để đạt được một hay một số mục đích nào đó” là quan điểm của tác giả nào?",
-    "A": "Szilagyi và Wallace",
-    "B": "Ken Blanchard",
-    "C": "Ordway Tead",
-    "D": "J.P. Chaplin",
-    "ans": "A",
-    "expl": ""
-  },
-  {
-    "q": "“Giai đoạn nhằm ổn định hóa sự thay đổi bằng việc tạo nên sự cân bằng, thúc đẩy sự thay đổi” là bước nào trong mô hình quản trị sự thay đổi của Kurt Lewin?",
-    "A": "Cả ba giai đoạn trên",
-    "B": "Phá vỡ sự đông cứng của hiện trạng",
-    "C": "Tái đông cứng sau khi đã thay đổi",
-    "D": "Chuyển sang trạng thái mới",
-    "ans": "C",
-    "expl": ""
-  },
-  {
-    "q": "Tìm phương án đúng nhất. Tại buổi phỏng vấn, ứng viên nên đặt câu hỏi cho hội đồng phỏng vấn như thế nào?",
-    "A": "Tránh không đặt câu hỏi đối với hội đồng phỏng vấn",
-    "B": "Chuẩn bị sẵn một vài câu hỏi thích hợp và hỏi nhà tuyển dụng khi được mời đặt câu hỏi",
-    "C": "Sau mỗi phần trả lời, đặt ngay câu hỏi cho các thành viên hội đồng phỏng vấn",
-    "D": "Sau mỗi câu trả lời với chủ đề rộng, hỏi ngay ý kiến của hội đồng phỏng vấn",
-    "ans": "B",
-    "expl": ""
-  },
-  {
     "q": "Nhận định nào sau đây là đúng?",
     "A": "Giải quyết xung đột theo chiến lược cạnh tranh thì mức độ kiên quyết thấp và mức độ hợp tác thấp",
     "B": "Giải quyết xung đột theo chiến lược cạnh tranh thì mức độ kiên quyết thấp và mức độ hợp tác cao",
@@ -5440,202 +5107,139 @@ const ALL_QUESTIONS = [
     "expl": ""
   },
   {
-    "q": "Câu hỏi thử thách trong phỏng vấn nhằm mục đích gì?",
-    "A": "Đánh giá khả năng phản ứng nhanh và giải quyết vấn đề của ứng viên",
-    "B": "Tìm hiểu về phẩm chất đạo đức của ứng viên",
-    "C": "Kiểm tra kiến thức chuyên môn của ứng viên",
-    "D": "Xác định mục tiêu nghề nghiệp của ứng viên",
+    "q": "Một trưởng nhóm đã xác định rõ mục tiêu, phân tích cách sử dụng thời gian và loại bỏ hầu hết các yếu tố gây xao nhãng. Tuy nhiên, tiến độ công việc vẫn không cải thiện vì mỗi ngày nhóm đều xử lý nhiệm vụ theo cảm tính. Giải pháp nào phản ánh đúng nguyên tắc của công thức 5 chữ A?",
+    "A": "Giữ nguyên danh sách công việc nhưng tăng thời gian làm việc để bảo đảm tất cả nhiệm vụ đều hoàn thành đúng hạn",
+    "B": "Luân phiên giải quyết các nhiệm vụ theo thời điểm phát sinh để tránh bỏ sót bất kỳ yêu cầu nào từ đồng nghiệp",
+    "C": "Thực hiện trước các nhiệm vụ đơn giản nhằm tạo cảm giác hoàn thành rồi mới xử lý những công việc quan trọng hơn",
+    "D": "Thiết lập thứ tự ưu tiên cho từng nhiệm vụ rồi xây dựng kế hoạch thực hiện phù hợp với mức độ quan trọng của công việc",
+    "ans": "D",
+    "expl": "Căn cứ công thức 5 chữ A trong Giáo trình Chương 3: Bước ASSIGN yêu cầu phân loại và lập thứ tự ưu tiên dựa trên mức độ quan trọng, sau đó đến ARRANGE để lên lịch trình cụ thể thay vì làm việc theo cảm tính."
+  },
+  {
+    "q": "Tiêu chí nào sau đây thể hiện được vai trò của người lãnh đạo hiện đại?",
+    "A": "Cả ba tiêu chí trên",
+    "B": "Người lãnh đạo nắm giữ nguồn thông tin duy nhất liên quan đến kế hoạch, nguồn lực và thời gian",
+    "C": "Người lãnh đạo có vai trò quan sát, thúc đẩy các hoạt động và làm tăng thêm giá trị cho nhóm",
+    "D": "Người lãnh đạo có vai trò trung tâm, có mặt mọi lúc mọi nơi, trong tất cả các trường hợp nảy sinh",
+    "ans": "C",
+    "expl": "Căn cứ Bảng so sánh Lãnh đạo truyền thống và hiện đại (Chương 4 Giáo trình): Lãnh đạo hiện đại đóng vai trò thúc đẩy, hỗ trợ và gia tăng giá trị cho nhóm."
+  },
+  {
+    "q": "Các cách để quản trị cảm xúc trong thời gian dài là:",
+    "A": "Tìm hiểu nguyên nhân cảm xúc và hợp thức hóa nguyên nhân, rèn luyện sự tự tin, tập suy nghĩ lạc quan, chia sẻ và giải tỏa cảm xúc",
+    "B": "Tập suy nghĩ lạc quan, rèn luyện sự tự tin, học cách kiểm soát cảm xúc bằng trí tuệ, sử dụng ngôn từ phù hợp và khéo léo mang tính tích cực",
+    "C": "Chia sẻ và giải tỏa cảm xúc, học cách kiểm soát cảm xúc bằng trí tuệ, luyện tập thường xuyên cảm xúc tích cực, loại bỏ cảm xúc tiêu cực, hạ nhiệt cảm xúc",
+    "D": "Nhận diện cảm xúc, rèn luyện sự tự tin, chia sẻ và giải tỏa cảm xúc, sử dụng ngôn từ phù hợp và khéo léo mang tính tích cực",
+    "ans": "B",
+    "expl": "Căn cứ Giáo trình Chương 2 (Mục 2.3): 4 giải pháp quản trị cảm xúc dài hạn gồm: Tập suy nghĩ lạc quan, Rèn luyện sự tự tin, Kiểm soát bằng trí tuệ, và Sử dụng ngôn từ tích cực."
+  },
+  {
+    "q": "Phát triển cá nhân là công việc nằm ở ô nào trong ma trận quản lý thời gian Eisenhower?",
+    "A": "Khẩn cấp nhưng không quan trọng",
+    "B": "Vừa khẩn cấp vừa quan trọng",
+    "C": "Quan trọng nhưng không khẩn cấp",
+    "D": "Không quan trọng và không khẩn cấp",
+    "ans": "C",
+    "expl": "Căn cứ Giáo trình Chương 3: Các công việc phát triển bản thân, học tập dài hạn thuộc nhóm P2 (Quan trọng nhưng không khẩn cấp)."
+  },
+  {
+    "q": "Yếu tố nào không thuộc học thuyết Kỳ vọng của Victor Vroom?",
+    "A": "Niềm tin về phần thưởng",
+    "B": "Kỳ vọng kết quả công việc",
+    "C": "Sự sáng tạo trong công việc",
+    "D": "Sức hấp dẫn của phần thưởng",
+    "ans": "C",
+    "expl": "Căn cứ Giáo trình Chương 5: Thuyết Vroom gồm 3 yếu tố: Kỳ vọng (E), Niềm tin/Công cụ (I) và Hấp lực (V). 'Sự sáng tạo' không nằm trong cấu trúc học thuyết này."
+  },
+  {
+    "q": "Trong giai đoạn triển khai cuộc họp, điều quan trọng nhất để huy động sự tham gia tích cực của tất cả các thành viên là gì?",
+    "A": "Giới thiệu các thành viên của cuộc họp với nhau để tạo không khí hợp tác",
+    "B": "Thống nhất cách thức làm việc và yêu cầu mà cuộc họp cần đạt được",
+    "C": "Đảm bảo rằng các thành viên đều nắm được diễn biến và mục tiêu cuộc họp",
+    "D": "Kích thích tư duy, khích lệ sự sáng tạo và phát huy các ý tưởng mới",
+    "ans": "D",
+    "expl": "Căn cứ Giáo trình Chương 4 (Mục 4.5.3): Việc kích thích tư duy và khích lệ sự sáng tạo giúp huy động tối đa đóng góp ý kiến từ mọi người."
+  },
+  {
+    "q": "“Trí tuệ không chỉ bao gồm một khả năng chung chung duy nhất, mà con người sở hữu nhiều loại trí tuệ, người này có thể vượt trội hơn người khác về mặt nào đó. Các trí tuệ này bao gồm khả năng thấu hiểu cảm xúc của chính mình, vai trò của chúng trong cách ứng xử (trí tuệ nội tâm) cũng như khả năng thông hiểu hành vi cảm xúc của người khác (trí tuệ tương tác)” là quan điểm của tác giả nào?",
+    "A": "Justin Bariso",
+    "B": "Daniel Goleman",
+    "C": "Malcolm Higgs và Giáo sư Victor Dulewicz",
+    "D": "Roger Fisher và Daniel Shapiro",
+    "ans": "C",
+    "expl": "Căn cứ Mục 2.3 Giáo trình Chương 2: Trích dẫn quan điểm phân loại trí tuệ nội tâm và tương tác trong học thuyết Trí tuệ cảm xúc."
+  },
+  {
+    "q": "Nội dung nào sau đây thể hiện tiêu chí “Lập kế hoạch” của người lãnh đạo mới hiện đại?",
+    "A": "Người lãnh đạo có vai trò trung tâm, có mặt mọi lúc mọi nơi, trong tất cả các trường hợp nảy sinh.",
+    "B": "Các thành viên nhóm lập kế hoạch công việc cẩn thận và không cần thông báo với ai",
+    "C": "Người lãnh đạo hỗ trợ việc lập kế hoạch của cả nhóm và công khai kế hoạch",
+    "D": "Người lãnh đạo có vai trò quan sát, thúc đẩy các hoạt động và làm tăng thêm giá trị cho nhóm.",
+    "ans": "C",
+    "expl": "Căn cứ Giáo trình Chương 4: Về tiêu chí Lập kế hoạch, người lãnh đạo hiện đại đóng vai trò hỗ trợ cả nhóm lập kế hoạch và công khai kế hoạch đó."
+  },
+  {
+    "q": "Một doanh nghiệp cần tuyển vị trí Chuyên viên Marketing. Để đánh giá khả năng phản ứng nhanh, tư duy sáng tạo và cách ứng xử của nhiều ứng viên trong cùng một tình huống, doanh nghiệp quyết định mời ba ứng viên vào trả lời cùng một bộ câu hỏi. Hình thức phỏng vấn nào phù hợp nhất với mục tiêu trên?",
+    "A": "Phỏng vấn trực tiếp nhiều người để quan sát khả năng phản ứng, lập luận và cách ứng xử của các ứng viên trong cùng một tình huống",
+    "B": "Phỏng vấn qua điện thoại nhằm tiết kiệm thời gian và kiểm tra kỹ năng giao tiếp cơ bản của từng ứng viên trong thời gian ngắn",
+    "C": "Phỏng vấn trực tuyến bằng video để thuận tiện ghi hình và xem lại phần trả lời của từng ứng viên theo các tiêu chí tuyển dụng cụ thể",
+    "D": "Phỏng vấn trực tiếp cá nhân nhằm đánh giá chi tiết hồ sơ và kinh nghiệm của từng ứng viên riêng biệt trong quá trình tuyển dụng",
     "ans": "A",
-    "expl": ""
+    "expl": "Căn cứ Giáo trình Chương 8: Phỏng vấn trực tiếp nhiều người cùng lúc giúp so sánh trực tiếp phản ứng, tư duy và cách ứng xử của các ứng viên."
   },
   {
-    "q": "Theo nghiên cứu của B.Tuckman, nội dung nào sau đây là đặc điểm của giai đoạn xung đột trong các giai đoạn phát triển nhóm?",
-    "A": "Các thành viên có thể trao đổi, chia sẻ và hỗ trợ nhau một cách dễ dàng",
-    "B": "Các thành viên bắt đầu bộc lộ mình và có thể phá vỡ những quy tắc của nhóm đã được thiết lập từ ban đầu",
-    "C": "Các thành viên tìm hiểu về mối quan hệ giữa mục tiêu của mình và mục tiêu của nhóm",
-    "D": "Các thành viên đã bắt đầu nhận thức được lợi ích từ việc hợp tác cùng nhau trong công việc để giải quyết các vấn đề",
-    "ans": "B",
-    "expl": ""
-  },
-  {
-    "q": "Vì sao con người cần nhận thức được điểm mạnh và điểm yếu của bản thân?",
-    "A": "Vì con người cần che giấu những điểm yếu của bản thân và bộc lộ những điểm mạnh của bản thân trước người khác",
-    "B": "Vì con người chỉ có thể tự tin khi biết được điểm mạnh và điểm yếu của bản thân để phát huy điểm mạnh và khắc phục điểm yếu",
-    "C": "Vì con người luôn so sánh năng lực của mình với những người xung quanh",
-    "D": "Vì con người cần nhận ra điểm mạnh và yếu của mình để nhận được sự tôn trọng từ những người khác",
-    "ans": "B",
-    "expl": ""
-  },
-  {
-    "q": "Theo mô hình cửa sổ Johari, cách thức con người tương tác với người khác để hiểu về bản thân mình là gì?",
-    "A": "Tích cực giao lưu hợp tác với người khác",
-    "B": "Chân thành lắng nghe ý kiến góp ý từ người khác",
-    "C": "Tự bộc lộ và đón nhận thông tin phản hồi",
-    "D": "Tiếp nhận thông tin nhiều chiều từ bên ngoài",
+    "q": "Trong buổi họp chuyên môn, các thành viên tranh luận về việc nên lựa chọn phương án A hay phương án B để triển khai dự án. Mục tiêu chung của cả nhóm không thay đổi, nhưng mỗi người đều đưa ra lập luận khác nhau để chứng minh phương án của mình là đúng. Tình huống này được xác định là loại xung đột nào?",
+    "A": "Xung đột quyết định vì tổ chức đã ban hành văn bản bắt buộc lựa chọn một phương án",
+    "B": "Xung đột vật chất vì các bên đang cạnh tranh lợi ích kinh tế từ dự án",
+    "C": "Xung đột nội dung vì các bên có quan điểm trái ngược về vấn đề cần giải quyết",
+    "D": "Xung đột vai trò vì các thành viên không thống nhất về quyền hạn của mình",
     "ans": "C",
-    "expl": ""
+    "expl": "Căn cứ Giáo trình Chương 6: Xung đột nội dung xuất hiện khi các bên bất đồng về quan điểm, phương án hoặc giải pháp cho cùng một mục tiêu công việc."
   },
   {
-    "q": "Trong mô hình quản lý thời gian 5 chữ A, sự khác biệt cốt lõi giữa giai đoạn “ASSIGN” (Lập thứ tự ưu tiên) và “ARRANGE” (Lập kế hoạch) là gì?",
-    "A": "“ASSIGN” là bước xác định các công việc khẩn cấp cần làm ngay, còn “ARRANGE” là lên kế hoạch cho các mục tiêu dài hạn",
-    "B": "“ASSIGN” là giao việc cho người khác, trong khi “ARRANGE” là tự mình sắp xếp công việc cá nhân",
-    "C": "“ASSIGN” tập trung vào việc phân loại công việc theo mức độ quan trọng, trong khi “ARRANGE” là quá trình lên lịch trình chi tiết với các yếu tố cụ thể như ai làm, khi nào xong",
-    "D": "“ASSIGN” và “ARRANGE” về cơ bản là giống nhau, đều là các bước để tổ chức công việc cần làm trong ngày",
-    "ans": "C",
-    "expl": ""
-  },
-  {
-    "q": "“… có một phẩm chất đóng vai trò chủ chốt mà hầu như mọi doanh nhân, nhà quản lý và nhà lãnh đạo xuất sắc đều có. Đó chính là khả năng tự nhận thức...” là quan điểm của tác giả nào?",
-    "A": "Alfred Lord Tennyson",
-    "B": "Maya Angelou",
-    "C": "Steve “S.J.” Scott",
-    "D": "Anthony K. Tjan",
-    "ans": "D",
-    "expl": ""
-  },
-  {
-    "q": "Khi lập kế hoạch cho quá trình thay đổi, điều quan trọng là phải có đủ thời gian và thực hiện theo đúng trình tự. Đây là quan điểm về quản trị sự thay đổi của tác giả nào?",
-    "A": "A. Maslow",
-    "B": "J. Kotter",
-    "C": "Jeff Hiatt",
-    "D": "Kurt Lewin",
+    "q": "Nhóm nhân tố động viên trong học thuyết Hai yếu tố của Herzberg đề cập đến:",
+    "A": "Chính sách thù lao, đặc điểm công việc",
+    "B": "Trách nhiệm, sự tôn vinh, cơ hội thăng tiến",
+    "C": "Cơ hội thăng tiến, môi trường làm việc",
+    "D": "Sự giám sát của người quản lý, môi trường làm việc",
     "ans": "B",
-    "expl": ""
+    "expl": "Căn cứ Học thuyết Herzberg (Giáo trình Chương 5): Nhân tố động viên bao gồm sự thành đạt, sự tôn vinh/ghi nhận, bản chất công việc, trách nhiệm và cơ hội thăng tiến."
   },
   {
-    "q": "Người lãnh đạo nhóm cần làm gì khi các thành viên nảy sinh những kỳ vọng không thực tế, bắt đầu hình thành các phe phái?",
-    "A": "Loại trừ những thành viên không đồng thuận ra khỏi nhóm",
-    "B": "Gặp gỡ từng thành viên, thuyết phục tuân theo quan điểm của người lãnh đạo",
-    "C": "Ngăn chặn những ý kiến bất đồng, thiết lập kỷ luật của nhóm",
-    "D": "Khuyến khích các thành viên đưa ra những quan điểm khác nhau, cho phép có xung đột",
-    "ans": "D",
-    "expl": ""
-  },
-  {
-    "q": "Anh Đức muốn tìm hiểu xem liệu những thói quen chậm trễ của mình có ảnh hưởng tới người khác không. Công cụ phù hợp nhất anh Đức nên dùng là:",
-    "A": "RBS",
-    "B": "Cửa sổ Johari",
-    "C": "MBTI",
-    "D": "SWOT",
+    "q": "Nhận định nào sau đây đúng?",
+    "A": "Giải quyết xung đột theo chiến lược lẩn tránh thì mức độ kiên quyết cao và mức độ hợp tác cao",
+    "B": "Giải quyết xung đột theo chiến lược hợp tác thì mức độ kiên quyết cao và mức độ hợp tác cao",
+    "C": "Giải quyết xung đột theo chiến lược nhượng bộ thì mức độ kiên quyết cao và mức độ hợp tác thấp",
+    "D": "Giải quyết xung đột theo chiến lược cạnh tranh thì mức độ kiên quyết thấp và mức độ hợp tác cao",
     "ans": "B",
-    "expl": ""
+    "expl": "Căn cứ Ma trận Thomas-Kilmann (Giáo trình Chương 6): Chiến lược Hợp tác yêu cầu Mức độ kiên quyết CAO và Mức độ hợp tác CAO."
   },
   {
-    "q": "Nội dung nào sau đây không phải là nguyên tắc làm việc nhóm?",
-    "A": "Bình đẳng giữa các thành viên",
-    "B": "Tạo dựng mối quan hệ và phát triển các kỹ năng",
-    "C": "Hướng tới mục tiêu chung",
-    "D": "Tôn trọng sự khác biệt giữa các cá nhân",
-    "ans": "B",
-    "expl": "Các nguyên tắc chính là hướng tới mục tiêu chung, bình đẳng, tôn trọng sự khác biệt."
-  },
-  {
-    "q": "Khi thiết lập mục tiêu, anh Hùng luôn chú ý thiết lập mục tiêu vừa có tính khả thi vừa có tính thách thức... Việc xây dựng mục tiêu của anh Hùng đã đáp ứng tiêu chí nào của nguyên tắc SMART?",
-    "A": "Mục tiêu có thể đo lường được",
-    "B": "Mục tiêu phải có thời hạn",
-    "C": "Mục tiêu phải có tính thực tế",
-    "D": "Mục tiêu có thể đạt được",
+    "q": "Đặc điểm nào thuộc về người có nhu cầu Hòa nhập (Affiliation) theo David McClelland?",
+    "A": "Muốn gia tăng tầm ảnh hưởng đối với người khác",
+    "B": "Thích cạnh tranh quyết liệt để giành thắng lợi",
+    "C": "Muốn kiểm soát và gây ảnh hưởng với người khác",
+    "D": "Ưa thích hợp tác hơn cạnh tranh",
     "ans": "D",
-    "expl": ""
+    "expl": "Căn cứ Bảng 5-2 (Giáo trình Chương 5, Trang 135): Người có nhu cầu hòa nhập nổi trội luôn ưu tiên hợp tác hơn cạnh tranh."
   },
   {
-    "q": "Nhận định nào sau đây đúng nhất khi nói về xung đột ngầm?",
-    "A": "Cả ba nhận định trên đều sai",
-    "B": "Xung đột ngầm và xung đột công khai mạnh như nhau",
-    "C": "Xung đột ngầm có thể mạnh hơn xung đột công khai",
-    "D": "Xung đột công khai mạnh hơn xung đột ngầm",
-    "ans": "C",
-    "expl": ""
-  },
-  {
-    "q": "Đáp án nào sau đây không thuộc về nhân tố động viên trong học thuyết Hai nhân tố của Frederick Herzberg?",
-    "A": "Sự ghi nhận thành tích cá nhân",
-    "B": "Sự tham gia trong quá trình ra quyết định",
-    "C": "Môi trường làm việc thách thức",
-    "D": "Vị trí làm việc",
-    "ans": "D",
-    "expl": "Vị trí làm việc thuộc yếu tố duy trì."
-  },
-  {
-    "q": "Nội dung nào sau đây thể hiện tiêu chí “Trách nhiệm” của người lãnh đạo mới hiện đại?",
-    "A": "Người lãnh đạo hỗ trợ việc lập kế hoạch của cả nhóm và công khai kế hoạch",
-    "B": "Người lãnh đạo tự nâng cao trình độ của mình, đào tạo và tạo điều kiện cho nhân viên phát triển",
-    "C": "Người lãnh đạo không làm việc chi tiết, hỗ trợ nhân viên đẩy mạnh các hoạt động, không kiểm soát tất cả các hoạt động mà phân công phù hợp",
-    "D": "Người lãnh đạo giao cho nhân viên nhiều trách nhiệm và quyền hạn hơn trong công việc",
-    "ans": "C",
-    "expl": ""
-  },
-  {
-    "q": "“Cảm giác của người lao động rằng nếu họ đạt được những mục tiêu đã đề ra cho công việc thì họ sẽ nhận được phần thưởng...” là đặc điểm của yếu tố nào trong học thuyết Kỳ vọng của Victor Vroom?",
-    "A": "Hấp lực",
-    "B": "Niềm tin",
-    "C": "Cả 3 yếu tố",
-    "D": "Kỳ vọng",
-    "ans": "B",
-    "expl": ""
-  },
-  {
-    "q": "Căn cứ vào tính chất xung đột, có thể chia xung đột thành:",
-    "A": "Xung đột bên trong cá nhân, xung đột cá nhân – cá nhân, xung đột nhóm",
-    "B": "Xung đột nội dung, xung đột quyết định và xung đột vật chất",
-    "C": "Xung đột công khai, xung đột ngầm và xung đột tiềm ẩn",
-    "D": "Xung đột vai trò, xung đột ý kiến đánh giá và xung đột mong đợi",
-    "ans": "B",
-    "expl": ""
-  },
-  {
-    "q": "Việc áp dụng quy tắc Pareto (80/20) vào cuộc sống hàng ngày đòi hỏi sự thay đổi tư duy cơ bản nào ở mỗi người?",
-    "A": "Luôn làm 2 việc quan trọng nhất trước và dành đúng 20% thời gian cho 8 việc còn lại",
-    "B": "Làm việc chăm chỉ hơn trong 80% thời gian để biến những việc kém hiệu quả trở nên có giá trị hơn",
-    "C": "Chuyển từ việc cố gắng hoàn thành mọi thứ sang việc bình tĩnh lựa chọn và tập trung vào những hoạt động mang lại giá trị cao nhất",
-    "D": "Chấp nhận rằng 80% thời gian của một người là lãng phí và không thể thay đổi được",
-    "ans": "C",
-    "expl": ""
-  },
-  {
-    "q": "Trong quá trình phát triển nhóm, giai đoạn nào các thành viên có thể thiết lập các mối quan hệ rõ ràng hơn và đồng thuận hơn với nhau?",
-    "A": "Giai đoạn xung đột",
-    "B": "Giai đoạn ổn định",
-    "C": "Giai đoạn thực hiện",
-    "D": "Giai đoạn hình thành",
-    "ans": "B",
-    "expl": ""
-  },
-  {
-    "q": "Câu phát biểu nào sau đây đúng?",
-    "A": "Nếu người lao động nhận thức rằng phần thưởng và đãi ngộ là thấp hơn với những gì mong muốn, họ sẽ làm việc tích cực và chăm chỉ hơn",
-    "B": "Nếu người lao động cho rằng họ được đối xử tốt, phần thưởng là xứng đáng với công sức họ đã bỏ ra, họ sẽ thỏa mãn và không cố gắng hết khả năng",
-    "C": "Điều khó khăn là người lao động thường có xu hướng đánh giá cao mức cống hiến của mình và đánh giá cao phần thưởng mà người khác nhận được",
-    "D": "Nếu người lao động tin rằng họ được đối xử đúng, phần thưởng và đãi ngộ tương xứng với công sức họ bỏ ra, họ sẽ tăng mức năng suất làm việc",
-    "ans": "D",
-    "expl": ""
-  },
-  {
-    "q": "Thứ tự các bước RBS (nhận biết năng lực bản thân) là:",
-    "A": "Xây dựng lại bản thân; Xác định người có thể nhận xét về mình; Nhận ra các khuôn mẫu; Vẽ chân dung bản thân",
-    "B": "Nhận ra các khuôn mẫu; Xác định người có thể nhận xét về mình; Vẽ chân dung bản thân; Xây dựng lại bản thân",
-    "C": "Vẽ chân dung bản thân; Nhận ra các khuôn mẫu; Xác định người có thể nhận xét về mình; Xây dựng lại bản thân",
-    "D": "Xác định người có thể nhận xét về mình; Nhận ra các khuôn mẫu; Vẽ chân dung bản thân; Xây dựng lại bản thân",
-    "ans": "D",
-    "expl": ""
-  },
-  {
-    "q": "Phương pháp quản lý thời gian theo công thức 5 chữ A có nghĩa là:",
-    "A": "Nhận biết, sắp xếp thời gian, phân loại công việc, lên kế hoạch, lập thứ tự ưu tiên",
-    "B": "Nhân biết, lập thứ tự ưu tiên, lên kế hoạch, phân tích điều cần làm, thực hiện công việc",
-    "C": "Nhận biết, phân tích điều cần làm, kẻ cắp thời gian, lập thứ tự ưu tiên, sắp xếp kế hoạch",
-    "D": "Nhận biết, kẻ đánh cắp thời gian, lập thứ tự ưu tiên, lên kế hoạch, phân tích điều cần làm",
-    "ans": "C",
-    "expl": ""
-  },
-  {
-    "q": "Khi nhà tuyển dụng hỏi “Bạn định bao giờ lập gia đình?”, bạn sẽ trả lời như thế nào?",
-    "A": "Trả lời thành thật và nói rằng điều này không làm ảnh hưởng tới khả năng cũng như đam mê làm việc của bạn",
-    "B": "Khéo léo đề nghị họ chuyển sang chủ đề khác, không nên tìm hiểu quá sâu cuộc sống riêng của bạn",
-    "C": "Hỏi nhà tuyển dụng xem điều này có quan trọng với công ty hay không rồi mới quyết định trả lời",
-    "D": "Đưa ra câu trả lời mà bạn nghĩ nhà tuyển dụng muốn nghe, kể cả khi sự thật không như vậy",
+    "q": "Vì sao con người cần hiểu biết năng lực của bản thân mình?",
+    "A": "Vì đó là tiền đề quan trọng để con người tạo dựng hình ảnh và uy tín cá nhân hướng đến sự thành công trong công việc và cuộc sống",
+    "B": "Vì việc nhận biết về bản thân sẽ quy định thái độ trong quan hệ giao tiếp với mọi người xung quanh",
+    "C": "Vì con người cần biết đâu là điểm mạnh của mình để thành công trong công việc và hạnh phúc trong cuộc sống",
+    "D": "Vì con người cần biết đâu là điểm yếu của mình để tìm cách khắc phục và duy trì được các mối quan hệ tốt với những người xung quanh",
     "ans": "A",
-    "expl": ""
+    "expl": "Căn cứ Mục 1.2 Giáo trình Chương 1: Việc nhận thức chính xác năng lực bản thân là tiền đề cốt lõi giúp định hình hình ảnh cá nhân và tạo dựng thành công."
+  },
+  {
+    "q": "Thuyết X của McGregor cho rằng: “nhân viên tự nhiên không có động lực và không thích làm việc”. Theo học thuyết này, người lãnh đạo nên:",
+    "A": "Trao cơ hội cho nhân viên, tôn trọng tính tự chủ của cá nhân, thường xuyên giao những nhiệm vụ có sức hút cho nhân viên để họ cống hiến và chủ động làm việc",
+    "B": "Quản lý nhân viên nhẹ nhàng, lấy ý kiến trước khi quyết định các vấn đề quan trọng, chỉ cứng rắn khi phạm sai lầm",
+    "C": "Quản lý nhân viên bằng mệnh lệnh, bắt buộc và có hình phạt nếu nhân viên không hoàn thành được mục tiêu",
+    "D": "Trao cơ hội cho nhân viên, liên tục giao nhiều nhiệm vụ để cho nhân viên cảm thấy mình có giá trị",
+    "ans": "C",
+    "expl": "Căn cứ Giáo trình Chương 5: Theo Thuyết X, nhà quản lý phải sử dụng quyền lực cứng, giám sát trực tiếp, dùng mệnh lệnh và áp dụng hình phạt để duy trì kỷ luật."
   }
 ];
 
@@ -5812,9 +5416,12 @@ function reviewQuiz() {
 </script>
 <script>
   document.addEventListener('DOMContentLoaded', function () {
-    var el = document.getElementById('all-count');
-    if (el && typeof ALL_QUESTIONS !== 'undefined') {
-      el.textContent = ALL_QUESTIONS.length;
+    if (typeof ALL_QUESTIONS !== 'undefined') {
+      var total = ALL_QUESTIONS.length;
+      var allEl = document.getElementById('all-count');
+      var bankEl = document.getElementById('bank-count');
+      if (allEl) allEl.textContent = total;
+      if (bankEl) bankEl.textContent = total;
     }
   });
 </script>
