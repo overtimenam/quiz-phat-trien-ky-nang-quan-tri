@@ -34,12 +34,6 @@
   .btn-outline:hover { background: #eff6ff; }
   .btn-success { background: var(--success); color: white; }
   .btn-success:hover { background: #15803d; }
-  .btn-purple { background: var(--purple); color: white; }
-  .btn-purple:hover { background: #6d28d9; }
-  .btn-amber { background: var(--amber); color: white; }
-  .btn-amber:hover { background: #b45309; }
-  .btn-teal { background: #0d9488; color: white; }
-  .btn-teal:hover { background: #0f766e; }
   .progress-bar { height: 8px; background: var(--border); border-radius: 4px; overflow: hidden; margin-bottom: 20px; }
   .progress-fill { height: 100%; background: linear-gradient(90deg, var(--primary), #60a5fa); width: 0%; transition: width 0.3s; }
   .question-card {
@@ -130,6 +124,46 @@
   .mode-badge.year { background: #e0f2fe; color: #0369a1; }
   .mode-badge.quote { background: #f3e8ff; color: #6b21a8; }
   .mode-badge.number { background: #fef3c7; color: #92400e; }
+  /* Timer */
+  .timer-box {
+    display: inline-flex; align-items: center; gap: 6px;
+    background: #0f172a; color: #f8fafc; padding: 6px 14px;
+    border-radius: 20px; font-weight: 700; font-size: 0.9rem;
+    font-variant-numeric: tabular-nums;
+  }
+  .timer-box.warn { background: #dc2626; animation: pulse 1s infinite; }
+  @keyframes pulse { 50% { opacity: 0.7; } }
+  /* Modal */
+  .modal-overlay {
+    position: fixed; inset: 0; background: rgba(15,23,42,0.6);
+    display: flex; align-items: center; justify-content: center;
+    z-index: 1000; padding: 20px;
+  }
+  .modal-box {
+    background: white; border-radius: 16px; padding: 28px 24px;
+    max-width: 460px; width: 100%; text-align: center;
+    box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+    animation: modalIn 0.25s ease-out;
+  }
+  @keyframes modalIn {
+    from { opacity: 0; transform: translateY(20px) scale(0.95); }
+    to { opacity: 1; transform: translateY(0) scale(1); }
+  }
+  .modal-box .m-icon { font-size: 2.5rem; margin-bottom: 8px; }
+  .modal-box h2 { font-size: 1.25rem; margin-bottom: 6px; color: var(--primary-dark); }
+  .modal-box .m-desc { color: var(--muted); font-size: 0.9rem; margin-bottom: 8px; }
+  .modal-box .m-info {
+    background: #f1f5f9; padding: 10px 14px; border-radius: 10px;
+    font-size: 0.9rem; margin-bottom: 20px;
+  }
+  .modal-box .m-info strong { color: var(--primary); }
+  .modal-actions { display: flex; flex-direction: column; gap: 10px; }
+  .modal-actions button { width: 100%; padding: 13px 18px; }
+  .exam-mode-note {
+    background: #fef3c7; border: 1px solid #fcd34d; color: #92400e;
+    padding: 10px 14px; border-radius: 10px; font-size: 0.88rem;
+    margin-bottom: 16px; text-align: center;
+  }
   @media (max-width: 600px) {
     header h1 { font-size: 1.4rem; }
     .question-card { padding: 16px; }
@@ -149,7 +183,7 @@
   <div id="start-screen">
     <div class="start-screen">
       <h2>🎯 Ôn tập tổng hợp</h2>
-      <p>Chọn số câu muốn ôn mỗi lần. Hệ thống lấy ngẫu nhiên từ ngân hàng câu hỏi chính (đã loại bỏ các câu hỏi Năm / Trích dẫn / Số lượng). Chọn đáp án xong hiện ngay kết quả đúng/sai.</p>
+      <p>Chọn số câu muốn ôn mỗi lần. Hệ thống lấy ngẫu nhiên từ ngân hàng câu hỏi chính. Chọn đáp án xong hiện ngay kết quả đúng/sai.</p>
       <div style="display:flex; gap:12px; justify-content:center; flex-wrap:wrap; margin: 24px 0 8px;">
         <button class="btn-outline" onclick="startQuiz('main', 15)" style="min-width:110px; padding:14px 18px;">
           <div style="font-size:1.4rem; font-weight:800;">15</div>
@@ -175,20 +209,20 @@
     </div>
 
     <div class="special-section">
-      <h3>⭐ 3 Bộ trắc nghiệm chuyên biệt</h3>
-      <p class="sub">Các câu hỏi đặc thù đã được tách riêng — luyện tập từng nhóm kiến thức</p>
+      <h3>⭐ 3 Bộ trắc nghiệm chuyên biệt — có chế độ THI</h3>
+      <p class="sub">Click vào thẻ để chọn: <strong>Ôn tập</strong> (hiện đáp án ngay) hoặc <strong>Thi thử</strong> (đồng hồ + xem kết quả sau khi nộp)</p>
       <div class="special-grid">
-        <div class="special-card year" onclick="startQuiz('year', YEAR_QUESTIONS.length)">
+        <div class="special-card year" onclick="openSpecialModal('year')">
           <div class="icon">📅</div>
           <div class="title">Phần 1: NĂM</div>
           <div class="desc">Câu hỏi về mốc thời gian, năm công bố<br><strong id="year-count">0</strong> câu</div>
         </div>
-        <div class="special-card quote" onclick="startQuiz('quote', QUOTE_QUESTIONS.length)">
+        <div class="special-card quote" onclick="openSpecialModal('quote')">
           <div class="icon">💬</div>
           <div class="title">Phần 2: TRÍCH DẪN</div>
           <div class="desc">Câu nói / nhận định của tác giả nào?<br><strong id="quote-count">0</strong> câu</div>
         </div>
-        <div class="special-card number" onclick="startQuiz('number', NUMBER_QUESTIONS.length)">
+        <div class="special-card number" onclick="openSpecialModal('number')">
           <div class="icon">🔢</div>
           <div class="title">Phần 3: SỐ LƯỢNG</div>
           <div class="desc">Có bao nhiêu bước / phần / giai đoạn?<br><strong id="number-count">0</strong> câu</div>
@@ -201,9 +235,13 @@
   <div id="quiz-area" class="hidden">
     <div class="toolbar">
       <span class="mode-badge" id="mode-badge">CHÍNH</span>
+      <span class="timer-box" id="timer-box" style="display:none;">⏱ <span id="timer-display">00:00</span></span>
       <div class="info">Câu <strong id="answered-count">0</strong> / <strong id="total-count">0</strong> đã trả lời</div>
       <button class="btn-outline" onclick="restartCurrent()">🔄 Đề mới</button>
       <button class="btn-success" id="submit-btn" onclick="submitQuiz()">✅ Nộp bài & Chấm điểm</button>
+    </div>
+    <div id="exam-note" class="exam-mode-note" style="display:none;">
+      📝 <strong>CHẾ ĐỘ THI:</strong> Bạn có thể đổi đáp án thoát mái. Đáp án đúng/sai chỉ hiện ra sau khi bấm <strong>Nộp bài</strong>.
     </div>
     <div class="progress-bar"><div class="progress-fill" id="progress"></div></div>
     <div id="questions-container"></div>
@@ -221,6 +259,7 @@
       <div class="score-item"><span class="num" id="score-correct">0</span>Đúng</div>
       <div class="score-item"><span class="num" id="score-wrong">0</span>Sai</div>
       <div class="score-item"><span class="num" id="score-total">0</span>Tổng câu</div>
+      <div class="score-item" id="score-time-item" style="display:none;"><span class="num" id="score-time">00:00</span>Thời gian</div>
     </div>
     <div id="wrong-section" style="display:none;">
       <h3 style="margin:16px 0 10px;color:var(--danger);">Các câu trả lời sai:</h3>
@@ -233,11 +272,33 @@
   </div>
 </div>
 
+<!-- MODAL CHỌN CHẾ ĐỘ -->
+<div id="special-modal" class="modal-overlay" style="display:none;">
+  <div class="modal-box">
+    <div class="m-icon" id="m-icon">📅</div>
+    <h2 id="m-title">Phần 1: NĂM</h2>
+    <p class="m-desc" id="m-desc">Câu hỏi về mốc thời gian</p>
+    <div class="m-info">
+      <strong id="m-count">0</strong> câu hỏi trong bộ đề
+    </div>
+    <div class="modal-actions">
+      <button class="btn-outline" onclick="launchSpecial('study')">
+        📖 Ôn tập — hiện đáp án ngay sau khi chọn
+      </button>
+      <button class="btn-primary" onclick="launchSpecial('exam')">
+        📝 Thi thử — đồng hồ đếm + xem kết quả sau khi nộp
+      </button>
+      <button class="btn-outline" onclick="closeModal()" style="border-color:#cbd5e1;color:#64748b;">
+        Hủy
+      </button>
+    </div>
+  </div>
+</div>
+
 <script>
 // ====== NGÂN HÀNG CÂU HỎI ======
-// cat: "main" (mặc định) | "year" | "quote" | "number"
+// cat: "main" | "year" | "quote" | "number"
 const ALL_QUESTIONS = [
-  // ==================== MAIN QUESTIONS ====================
   { cat:"main", q:"Một nhà tuyển dụng hỏi “Điểm yếu lớn nhất của anh/chị là gì?” — trả lời tốt dựa trên tự nhận thức là:", A:"Nói điều xấu về người khác.", B:"Thừa nhận điểm yếu + trình bày cách bạn đang khắc phục.", C:"Nói dối.", D:"Im lặng.", ans:"B", expl:". (Thừa nhận + kế hoạch cải thiện)." },
   { cat:"main", q:"Theo giáo trình, người có ý thức cao về giá trị bản thân được mô tả như thế nào?", A:"Là người ít khi vấp ngã vì đã lường trước được mọi khó khăn có thể xảy ra", B:"Là người luôn đề cao bản thân và tin rằng mình có năng lực vượt trội ở mọi lĩnh vực", C:"Là người tự tin rằng mình xứng đáng được hạnh phúc và thành công, khi vấp ngã thì biết cách đứng lên", D:"Là người luôn đạt được những thành công vang dội nhờ tài giỏi và đức hạnh hơn người khác", ans:"C", expl:"" },
   { cat:"main", q:"Nhận định nào sau đây đúng về quá trình hình thành ý thức bản thân?", A:"Hình thành chủ yếu khi trưởng thành và giữ ổn định trong suốt phần đời còn lại", B:"Hình thành chủ yếu khi còn nhỏ nhưng không cố định, có thể thay đổi tùy hoàn cảnh và môi trường", C:"Hình thành ngay khi con người được sinh ra và chỉ thay đổi qua trị liệu tâm lý", D:"Hình thành trong quá trình đi làm và chịu chi phối hoàn toàn bởi môi trường tổ chức", ans:"B", expl:"" },
@@ -406,23 +467,32 @@ const ALL_QUESTIONS = [
   { cat:"main", q:"Phong cách lãnh đạo nào được đặc trưng bằng việc tập trung mọi quyền lực vào tay một mình người lãnh đạo, không khuyến khích ý kiến của các thành viên?", A:"Phong cách lãnh đạo độc đoán", B:"Phong cách lãnh đạo dân chủ", C:"Phong cách lãnh đạo truyền thống", D:"Phong cách lãnh đạo ủy thác", ans:"A", expl:"" }
 ];
 
-const MAIN_QUESTIONS = ALL_QUESTIONS.filter(q => q.cat === "main");
-const YEAR_QUESTIONS = ALL_QUESTIONS.filter(q => q.cat === "year");
-const QUOTE_QUESTIONS = ALL_QUESTIONS.filter(q => q.cat === "quote");
+const MAIN_QUESTIONS   = ALL_QUESTIONS.filter(q => q.cat === "main");
+const YEAR_QUESTIONS   = ALL_QUESTIONS.filter(q => q.cat === "year");
+const QUOTE_QUESTIONS  = ALL_QUESTIONS.filter(q => q.cat === "quote");
 const NUMBER_QUESTIONS = ALL_QUESTIONS.filter(q => q.cat === "number");
+
+const MODE_POOLS = { main:MAIN_QUESTIONS, year:YEAR_QUESTIONS, quote:QUOTE_QUESTIONS, number:NUMBER_QUESTIONS };
+const MODE_LABELS = { main:"CHÍNH", year:"📅 NĂM", quote:"💬 TRÍCH DẪN", number:"🔢 SỐ LƯỢNG" };
+const MODE_META = {
+  year:   { icon:"📅", title:"Phần 1: NĂM",     desc:"Câu hỏi về mốc thời gian, năm công bố" },
+  quote:  { icon:"💬", title:"Phần 2: TRÍCH DẪN", desc:"Câu nói / nhận định của tác giả nào?" },
+  number: { icon:"🔢", title:"Phần 3: SỐ LƯỢNG",  desc:"Có bao nhiêu bước / phần / giai đoạn?" }
+};
 
 // ====== STATE ======
 let currentMode = "main";
 let currentQuestions = [];
 let userAnswers = [];
 let answeredCount = 0;
+let examMode = false;        // true = chế độ thi (không hiện đáp án ngay)
+let pendingSpecialMode = null;
+let timerInterval = null;
+let elapsedSeconds = 0;
 
-const MODE_LABELS = { main:"CHÍNH", year:"📅 NĂM", quote:"💬 TRÍCH DẪN", number:"🔢 SỐ LƯỢNG" };
-const MODE_POOLS = { main:MAIN_QUESTIONS, year:YEAR_QUESTIONS, quote:QUOTE_QUESTIONS, number:NUMBER_QUESTIONS };
-
-document.getElementById("main-count").textContent = MAIN_QUESTIONS.length;
-document.getElementById("year-count").textContent = YEAR_QUESTIONS.length;
-document.getElementById("quote-count").textContent = QUOTE_QUESTIONS.length;
+document.getElementById("main-count").textContent   = MAIN_QUESTIONS.length;
+document.getElementById("year-count").textContent   = YEAR_QUESTIONS.length;
+document.getElementById("quote-count").textContent  = QUOTE_QUESTIONS.length;
 document.getElementById("number-count").textContent = NUMBER_QUESTIONS.length;
 
 function shuffle(arr) {
@@ -434,22 +504,64 @@ function shuffle(arr) {
   return a;
 }
 
-function startQuiz(mode, count) {
+// ====== MODAL CHO 3 PHẦN ĐẶC BIỆT ======
+function openSpecialModal(mode) {
+  pendingSpecialMode = mode;
+  const meta = MODE_META[mode];
+  document.getElementById("m-icon").textContent  = meta.icon;
+  document.getElementById("m-title").textContent = meta.title;
+  document.getElementById("m-desc").textContent  = meta.desc;
+  document.getElementById("m-count").textContent = MODE_POOLS[mode].length;
+  document.getElementById("special-modal").style.display = "flex";
+}
+
+function closeModal() {
+  document.getElementById("special-modal").style.display = "none";
+  pendingSpecialMode = null;
+}
+
+function launchSpecial(type) {
+  const mode = pendingSpecialMode;
+  closeModal();
+  if (!mode) return;
+  startQuiz(mode, MODE_POOLS[mode].length, type === "exam");
+}
+
+// ====== BẮT ĐẦU QUIZ ======
+function startQuiz(mode, count, isExam) {
   if (!mode) mode = currentMode;
   currentMode = mode;
+  examMode = !!isExam;
+
   const pool = MODE_POOLS[mode] || MAIN_QUESTIONS;
   const n = Math.min(count || pool.length, pool.length);
   currentQuestions = shuffle(pool).slice(0, n);
   userAnswers = new Array(n).fill(null);
   answeredCount = 0;
 
+  // Reset timer
+  stopTimer();
+  elapsedSeconds = 0;
+  document.getElementById("timer-box").style.display = "none";
+  document.getElementById("timer-box").classList.remove("warn");
+  document.getElementById("score-time-item").style.display = "none";
+
+  // Hiển thị/ẩn khu vực quiz
   document.getElementById("start-screen").style.display = "none";
   document.getElementById("quiz-area").classList.remove("hidden");
   document.getElementById("score-panel").classList.remove("show");
 
+  // Badge
   const badge = document.getElementById("mode-badge");
-  badge.textContent = MODE_LABELS[mode] || "CHÍNH";
+  badge.textContent = (MODE_LABELS[mode] || "CHÍNH") + (examMode ? " · THI" : "");
   badge.className = "mode-badge " + mode;
+
+  // Exam note + timer
+  document.getElementById("exam-note").style.display = examMode ? "block" : "none";
+  if (examMode) {
+    document.getElementById("timer-box").style.display = "inline-flex";
+    startTimer();
+  }
 
   document.getElementById("total-count").textContent = n;
   document.getElementById("answered-count").textContent = 0;
@@ -457,6 +569,7 @@ function startQuiz(mode, count) {
   updateProgress();
 }
 
+// ====== RENDER ======
 function renderQuestions() {
   const container = document.getElementById("questions-container");
   container.innerHTML = "";
@@ -485,17 +598,34 @@ function renderQuestions() {
   });
 }
 
+// ====== CHỌN ĐÁP ÁN ======
 function selectAnswer(qIdx, letter) {
-  if (userAnswers[qIdx] !== null) return;
-  userAnswers[qIdx] = letter;
-  answeredCount++;
+  // Chế độ ôn tập: đã chọn rồi thì khóa
+  if (!examMode && userAnswers[qIdx] !== null) return;
 
+  const prev = userAnswers[qIdx];
+  if (prev === null) answeredCount++;
+  userAnswers[qIdx] = letter;
+
+  // Cập nhật visual chọn
+  ["A","B","C","D"].forEach(l => {
+    const opt = document.getElementById("opt-" + qIdx + "-" + l);
+    opt.classList.toggle("selected", l === letter);
+  });
+
+  if (examMode) {
+    // Chế độ THI: chỉ ghi nhận, không feedback, không khóa
+    document.getElementById("answered-count").textContent = answeredCount;
+    updateProgress();
+    return;
+  }
+
+  // Chế độ ÔN TẬP: hiện feedback ngay + khóa
   const q = currentQuestions[qIdx];
   const card = document.getElementById("qcard-" + qIdx);
   const fb = document.getElementById("fb-" + qIdx);
   const isCorrect = letter === q.ans;
 
-  // Disable all options
   ["A","B","C","D"].forEach(l => {
     const opt = document.getElementById("opt-" + qIdx + "-" + l);
     opt.classList.add("disabled");
@@ -519,8 +649,47 @@ function updateProgress() {
   document.getElementById("progress").style.width = pct + "%";
 }
 
+// ====== TIMER ======
+function startTimer() {
+  stopTimer();
+  elapsedSeconds = 0;
+  updateTimerDisplay();
+  timerInterval = setInterval(() => {
+    elapsedSeconds++;
+    updateTimerDisplay();
+  }, 1000);
+}
+
+function stopTimer() {
+  if (timerInterval) {
+    clearInterval(timerInterval);
+    timerInterval = null;
+  }
+}
+
+function updateTimerDisplay() {
+  const m = Math.floor(elapsedSeconds / 60).toString().padStart(2, "0");
+  const s = (elapsedSeconds % 60).toString().padStart(2, "0");
+  document.getElementById("timer-display").textContent = m + ":" + s;
+  document.getElementById("score-time").textContent = m + ":" + s;
+
+  // Cảnh báo khi > 10 phút
+  const box = document.getElementById("timer-box");
+  if (elapsedSeconds >= 600) box.classList.add("warn");
+  else box.classList.remove("warn");
+}
+
+function formatTime(sec) {
+  const m = Math.floor(sec / 60).toString().padStart(2, "0");
+  const s = (sec % 60).toString().padStart(2, "0");
+  return m + ":" + s;
+}
+
+// ====== NỘP BÀI ======
 function submitQuiz() {
   if (!currentQuestions.length) return;
+  stopTimer();
+
   let correct = 0, wrong = 0;
   const wrongItems = [];
 
@@ -529,7 +698,12 @@ function submitQuiz() {
     if (ans === q.ans) correct++;
     else {
       wrong++;
-      wrongItems.push({ idx: idx + 1, q: q.q, userAns: ans || "(chưa trả lời)", correctAns: q.ans, opts: {A:q.A, B:q.B, C:q.C, D:q.D} });
+      wrongItems.push({
+        idx: idx + 1, q: q.q,
+        userAns: ans || "(chưa trả lời)",
+        correctAns: q.ans,
+        opts: { A: q.A, B: q.B, C: q.C, D: q.D }
+      });
     }
   });
 
@@ -542,6 +716,15 @@ function submitQuiz() {
   document.getElementById("score-correct").textContent = correct;
   document.getElementById("score-wrong").textContent = wrong;
   document.getElementById("score-total").textContent = total;
+
+  // Hiển thị thời gian nếu là chế độ thi
+  const timeItem = document.getElementById("score-time-item");
+  if (examMode) {
+    document.getElementById("score-time").textContent = formatTime(elapsedSeconds);
+    timeItem.style.display = "";
+  } else {
+    timeItem.style.display = "none";
+  }
 
   const wrongSec = document.getElementById("wrong-section");
   const wrongList = document.getElementById("wrong-list");
@@ -561,13 +744,15 @@ function submitQuiz() {
   window.scrollTo({ top: 0, behavior: "smooth" });
 }
 
+// ====== ĐIỀU HƯỚNG ======
 function restartCurrent() {
   const pool = MODE_POOLS[currentMode] || MAIN_QUESTIONS;
   const n = currentQuestions.length || pool.length;
-  startQuiz(currentMode, n);
+  startQuiz(currentMode, n, examMode);
 }
 
 function goHome() {
+  stopTimer();
   document.getElementById("quiz-area").classList.add("hidden");
   document.getElementById("score-panel").classList.remove("show");
   document.getElementById("start-screen").style.display = "block";
